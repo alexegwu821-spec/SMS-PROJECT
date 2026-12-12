@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Academia Pro - Student Management System</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap"
+          rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#153edf",
+                        "primary-container": "#3b5bf8",
+                        background: "#f8f9ff",
+                        "surface-canvas": "#F8FAFC",
+                        "surface-card": "#FFFFFF",
+                        "surface-subtle": "#F1F5F9",
+                        "border-subtle": "#E2E8F0",
+                        "border-strong": "#CBD5E1",
+                        secondary: "#565e74",
+                        tertiary: "#006141",
+                        "status-danger": "#EF4444",
+                        "status-alert": "#F59E0B",
+                        "brand-cobalt-subtle": "#EEF2FF"
+                    },
+
+                    fontFamily: {
+                        headline: ["Plus Jakarta Sans", "sans-serif"],
+                        body: ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- External JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body class="bg-surface-canvas text-slate-900 antialiased">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <span class="material-symbols-outlined">school</span>
+            </div>
+
+            <div>
+                <h2>Academia Pro</h2>
+                <p>Faculty &amp; Admin Portal</p>
+            </div>
+        </div>
+
+        <div class="sidebar-action">
+            <button id="enrollButton" class="primary-button">
+                <span class="material-symbols-outlined">add_circle</span>
+                Enroll Student
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="index.html" class="nav-link">
+                <span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+
+            <a href="student-records.html" class="nav-link active">
+                <span class="material-symbols-outlined">school</span>
+                Students Directory
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="material-symbols-outlined">menu_book</span>
+                Courses &amp; Enrollment
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="material-symbols-outlined">calendar_month</span>
+                Attendance &amp; Schedules
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="material-symbols-outlined">grade</span>
+                Grades &amp; Transcripts
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="material-symbols-outlined">payments</span>
+                Fees &amp; Billing
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="material-symbols-outlined">analytics</span>
+                Reports &amp; Analytics
+            </a>
+            <a href="#" class="nav-link">
+                <span class="material-symbols-outlined">settings</span>
+                System Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" class="nav-link">
+                <span class="material-symbols-outlined">help</span>
+                Support Desk
+            </a>
+
+            <div class="server-status">
+                <span class="status-dot"></span>
+                <span>SIS Online v4.12</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Navigation -->
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Students</span>
+                <span class="material-symbols-outlined">chevron_right</span>
+                <strong>Roster &amp; Records</strong>
+            </div>
+
+            <div class="search-box">
+                <span class="material-symbols-outlined">search</span>
+
+                <input
+                    id="studentSearch"
+                    type="search"
+                    placeholder="Search students by Name, ID, or Major..."
+                    aria-label="Search students">
+            </div>
+
+            <button id="themeToggle" class="icon-button" aria-label="Toggle dark mode">
+                <span class="material-symbols-outlined">dark_mode</span>
+            </button>
+
+            <button class="icon-button" aria-label="Notifications">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+
+        </header>
+
+        <!-- Page Content -->
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">REGISTRY DIRECTORY</p>
+                    <h1>Student Information &amp; Records</h1>
+                    <p class="subtitle">
+                        Manage student records and monitor academic performance.
+                    </p>
+                </div>
+
+                <button id="exportButton" class="secondary-button">
+                    <span class="material-symbols-outlined">download</span>
+                    Export
+                </button>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-header">
+                        <span>Total Enrolled</span>
+                        <span class="material-symbols-outlined">groups</span>
+                    </div>
+
+                    <h2>3,428</h2>
+                    <p class="positive">+4.2% from last term</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-header">
+                        <span>Average Attendance</span>
+                        <span class="material-symbols-outlined">event_available</span>
+                    </div>
+
+                    <h2>94.6%</h2>
+                    <p class="positive">Above 90% goal</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-header">
+                        <span>Academic Risk</span>
+                        <span class="material-symbols-outlined">warning</span>
+                    </div>
+
+                    <h2>38</h2>
+                    <p class="warning">Requires attention</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-header">
+                        <span>Tuition Cleared</span>
+                        <span class="material-symbols-outlined">payments</span>
+                    </div>
+
+                    <h2>91.4%</h2>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Student Records -->
+            <section class="records-section">
+              <div class="section-heading">
+                    <div>
+                        <h2>Student Directory</h2>
+                        <p>Search and manage registered students.</p>
+                    </div>
+
+                    <a href="add-student.html" class="primary-button">
+                        <span class="material-symbols-outlined">person_add</span>
+                        Add Student
+                    </a>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="studentTable">
+
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Department</th>
+                                <th>GPA</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>STU-8821</td>
+                                <td>Elena Rostova</td>
+                                <td>Computer Science</td>
+                                <td>3.8</td>
+                                <td><span class="badge success">Active</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>STU-8822</td>
+                                <td>Michael James</td>
+                                <td>Biology</td>
+                                <td>3.5</td>
+                                <td><span class="badge success">Active</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>STU-8823</td>
+                                <td>Sarah Johnson</td>
+                                <td>Computer Science</td>
+                                <td>2.7</td>
+                                <td><span class="badge warning-badge">Review</span></td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <p id="emptyMessage" class="empty-message" hidden>
+                    No matching students found.
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

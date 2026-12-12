@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "John",
+    "age": 20,
+    "department": "Computer Science",
+    "score": 85
+  },
+  {
+    "id": 2,
+    "name": "Mary",
+    "age": 22,
+    "department": "Mathematics",
+    "score": 90
+  },
+  {
+    "id": 3,
+        "name": "David",
+        "age": 21,
+        "department": "Physics",
+        "score": 78
+    },
+    {
+        "id": 4,
+        "name": "Sarah",
+        "age": 19,
+        "department": "Chemistry",
+        "score": 92
+    },
+    {
+        "id": 5,
+        "name": "Michael",
+        "age": 23,
+        "department": "Biology",
+        "score": 88
+    }
+]
